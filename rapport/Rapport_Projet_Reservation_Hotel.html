@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Rapport de Projet - Gestion de Réservation d'Hôtel (Jakarta EE)</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 18mm 16mm 18mm 16mm;
+      @bottom-right {
+        content: "Page " counter(page) " / " counter(pages);
+        font-size: 9pt;
+        color: #64748b;
+      }
+      @bottom-left {
+        content: "FIGL 2 A/B — Talbi & Rjab — Jakarta EE";
+        font-size: 9pt;
+        color: #64748b;
+      }
+    }
+    @page :first {
+      @bottom-left { content: ""; }
+      @bottom-right { content: ""; }
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", system-ui, Arial, sans-serif;
+      color: #1e293b;
+      line-height: 1.44;
+      font-size: 9.8pt;
+      margin: 0;
+    }
+
+    /* Cover page */
+    .cover {
+      min-height: 252mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 12mm 6mm;
+      border: 2px solid #1f4e79;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #f8fafc 0%, #ffffff 40%, #eff6ff 100%);
+      page-break-after: always;
+    }
+    .cover-top {
+      text-align: center;
+      border-bottom: 2px solid #1f4e79;
+      padding-bottom: 12px;
+    }
+    .cover-top .school {
+      font-size: 11pt;
+      font-weight: 700;
+      letter-spacing: .8px;
+      color: #1f4e79;
+      text-transform: uppercase;
+    }
+    .cover-top .module {
+      font-size: 10pt;
+      color: #475569;
+      margin-top: 4px;
+    }
+    .cover-hero {
+      text-align: center;
+      padding: 18mm 4mm;
+    }
+    .cover-badge {
+      display: inline-block;
+      background: #1f4e79;
+      color: #fff;
+      padding: 5px 16px;
+      border-radius: 999px;
+      font-size: 9.5pt;
+      font-weight: 700;
+      letter-spacing: .6px;
+      margin-bottom: 14px;
+    }
+    .cover-hero h1 {
+      font-size: 24pt;
+      color: #0f172a;
+      margin: 0 0 10px;
+      line-height: 1.22;
+    }
+    .cover-hero p {
+      font-size: 12pt;
+      color: #475569;
+      margin: 0;
+    }
+    .cover-meta {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10mm;
+      background: #fff;
+    }
+    .cover-meta th, .cover-meta td {
+      border: 1px solid #cbd5e1;
+      padding: 8px 12px;
+      text-align: left;
+      font-size: 10pt;
+    }
+    .cover-meta th {
+      width: 34%;
+      background: #eff6ff;
+      color: #1f4e79;
+      font-weight: 700;
+    }
+    .cover-footer {
+      text-align: center;
+      font-size: 9.5pt;
+      color: #64748b;
+      border-top: 1px solid #cbd5e1;
+      padding-top: 10px;
+    }
+
+    /* Headings & text */
+    h1.section-title {
+      font-size: 15pt;
+      color: #1f4e79;
+      border-bottom: 2px solid #1f4e79;
+      padding-bottom: 4px;
+      margin: 0 0 10px;
+    }
+    h2 {
+      font-size: 12pt;
+      color: #163959;
+      margin: 14px 0 6px;
+    }
+    p { margin: 0 0 8px; text-align: justify; }
+    ul { margin: 4px 0 10px 18px; padding: 0; }
+    li { margin-bottom: 4px; }
+    code {
+      background: #f1f5f9;
+      padding: 1px 4px;
+      border-radius: 4px;
+      font-family: Consolas, monospace;
+      font-size: 9.2pt;
+      color: #0f172a;
+    }
+
+    .page-break { page-break-before: always; }
+    .avoid-break { page-break-inside: avoid; }
+
+    /* Tables */
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0 10px;
+      font-size: 8.7pt;
+    }
+    table.data-table th, table.data-table td {
+      border: 1px solid #cbd5e1;
+      padding: 4.5px 7px;
+      text-align: left;
+      vertical-align: top;
+    }
+    table.data-table th {
+      background: #1f4e79;
+      color: #fff;
+      font-weight: 600;
+    }
+    table.data-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    /* Diagrams */
+    .diagram-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 8px;
+      background: #fff;
+      margin: 8px 0 12px;
+      text-align: center;
+    }
+    .diagram-caption {
+      font-size: 9pt;
+      color: #475569;
+      font-style: italic;
+      margin-top: 4px;
+    }
+
+    /* Screenshots */
+    .shot-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .shot-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 7px;
+      background: #fff;
+      page-break-inside: avoid;
+      text-align: center;
+    }
+    .shot-card img {
+      width: 100%;
+      max-height: 82mm;
+      object-fit: contain;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+    }
+    .shot-caption {
+      font-size: 8.5pt;
+      color: #334155;
+      font-weight: 600;
+      margin-top: 5px;
+    }
+
+    .callout {
+      background: #eff6ff;
+      border-left: 4px solid #1f4e79;
+      padding: 8px 12px;
+      border-radius: 4px;
+      margin: 8px 0 12px;
+      font-size: 9.8pt;
+    }
+    .toc-list {
+      list-style: none;
+      margin: 8px 0 14px;
+      padding: 0;
+    }
+    .toc-list li {
+      padding: 4px 0;
+      border-bottom: 1px dotted #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== PAGE 1 : PAGE DE GARDE ==================== -->
+  <section class="cover">
+    <div class="cover-top">
+      <div class="school">Filière Ingénierie et Génie Logiciel — FIGL 2 A/B</div>
+      <div class="module">Module : Développement d'applications Web avec Jakarta EE</div>
+    </div>
+
+    <div class="cover-hero">
+      <span class="cover-badge">RAPPORT DE PROJET</span>
+      <h1>Application Web de Gestion de Réservation d'Hôtel</h1>
+      <p>Architecture MVC avec Jakarta EE (Servlets, JSP, JSTL/EL, JPA/Hibernate) et MySQL</p>
+
+      <table class="cover-meta">
+        <tr><th>Binôme (Équipe)</th><td>Abderraouf Talbi &amp; Adib Rjab</td></tr>
+        <tr><th>Enseignante</th><td>Mme Asma Akrout</td></tr>
+        <tr><th>Classe / Année</th><td>FIGL 2 A/B — Année universitaire 2026 / 2027</td></tr>
+        <tr><th>Technologies</th><td>Jakarta Servlet 6.0, JSP 3.1, JSTL 3.0, JPA 3.1 / Hibernate 6.5.2, MySQL 8.0</td></tr>
+        <tr><th>Environnement</th><td>JDK 17 / 21, Maven 3.9.15, Apache Tomcat 10.1.62, MySQL Workbench 8.0 CE</td></tr>
+        <tr><th>Base de données</th><td><code>reservation_hotel</code> (5 tables, 6 chambres, 6 clients, 11 réservations)</td></tr>
+      </table>
+    </div>
+
+    <div class="cover-footer">
+      Projet réalisé conformément au cahier des charges — Décembre 2026
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 2 : PRESENTATION & ARCHITECTURE ==================== -->
+  <section>
+    <h1 class="section-title">1. Présentation du Projet et Architecture</h1>
+
+    <div class="callout">
+      <strong>Sommaire du rapport :</strong>
+      1. Présentation et architecture MVC &nbsp;•&nbsp;
+      2. Diagramme de classes et règles métier &nbsp;•&nbsp;
+      3. Schéma de la base de données MySQL &nbsp;•&nbsp;
+      4. Sécurité, qualité et tests &nbsp;•&nbsp;
+      5. Captures d'écran de l'application &nbsp;•&nbsp;
+      6. Difficultés rencontrées et conclusion.
+    </div>
+
+    <h2>1.1 Contexte et objectifs</h2>
+    <p>
+      L'application <strong>Hôtel Manager</strong> est une application web d'entreprise conçue pour le personnel d'un hôtel
+      (administrateurs et réceptionnistes). Elle permet de centraliser la gestion des chambres, des clients et des réservations,
+      d'appliquer automatiquement les règles métier de disponibilité et de tarification, de suivre les indicateurs clés sur un
+      tableau de bord et d'assurer la traçabilité complète des actions via un journal d'opérations.
+    </p>
+
+    <h2>1.2 Architecture MVC et organisation du projet</h2>
+    <p>
+      L'application respecte strictement le modèle <strong>MVC (Modèle – Vue – Contrôleur)</strong> ainsi que la séparation en
+      couches demandée par le cahier des charges :
+    </p>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Couche</th>
+          <th>Package / Dossier</th>
+          <th>Composants implémentés</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Modèle (Entités JPA)</strong></td>
+          <td><code>com.hotel.beans</code></td>
+          <td><code>Utilisateur</code>, <code>Chambre</code>, <code>Client</code>, <code>Reservation</code>, <code>Historique</code> (JavaBeans sérialisables annotés JPA).</td>
+        </tr>
+        <tr>
+          <td><strong>Accès aux données (DAO)</strong></td>
+          <td><code>com.hotel.dao</code></td>
+          <td><code>UtilisateurDao</code>, <code>ChambreDao</code>, <code>ClientDao</code>, <code>ReservationDao</code>, <code>HistoriqueDao</code> (requêtes JPQL paramétrées).</td>
+        </tr>
+        <tr>
+          <td><strong>Contrôleur &amp; Filtre</strong></td>
+          <td><code>com.hotel.servlets</code><br><code>com.hotel.filters</code></td>
+          <td><code>LoginServlet</code>, <code>LogoutServlet</code>, <code>DashboardServlet</code>, <code>ChambreServlet</code>, <code>ClientServlet</code>, <code>ReservationServlet</code>, <code>UtilisateurServlet</code>, <code>HistoriqueServlet</code>, <code>ExportServlet</code>, et <code>AuthFilter</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>Utilitaires</strong></td>
+          <td><code>com.hotel.util</code></td>
+          <td><code>JpaUtil</code>, <code>AppLifecycleListener</code>, <code>PasswordUtil</code> (PBKDF2), <code>ValidationUtil</code>, <code>ReservationRules</code>, <code>ServletUtil</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>Vue (JSP / CSS)</strong></td>
+          <td><code>WEB-INF/views/</code><br><code>webapp/css/</code></td>
+          <td>12 vues JSP + fragment <code>navbar.jsp</code>, utilisant exclusivement EL et JSTL (zéro scriptlet Java) et feuille <code>style.css</code>.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>1.3 Couverture des exigences fonctionnelles</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Code</th>
+          <th>Fonctionnalité</th>
+          <th>Implémentation dans le projet</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>F1</strong></td><td>Authentification</td><td>Connexion/déconnexion via session HTTP, protection globale par <code>AuthFilter</code>, anti-fixation de session.</td></tr>
+        <tr><td><strong>F2</strong></td><td>Gestion des rôles</td><td><code>ADMIN</code> (accès total, utilisateurs, chambres, historique) et <code>RECEPTIONNISTE</code> (clients, réservations, consultation chambres).</td></tr>
+        <tr><td><strong>F3</strong></td><td>CRUD complet</td><td>Lister, ajouter, modifier, supprimer pour <code>Chambre</code>, <code>Client</code> et <code>Reservation</code> (et <code>Utilisateur</code> pour l'admin).</td></tr>
+        <tr><td><strong>F4</strong></td><td>Recherche</td><td>Recherche par mot-clé insensible à la casse sur clients (nom, prénom, CIN) et réservations (client, CIN, n° chambre, statut).</td></tr>
+        <tr><td><strong>F5</strong></td><td>Validation formulaires</td><td>Validation côté serveur (<code>ValidationUtil</code>) : champs obligatoires, email, téléphone, CIN/passeport, dates et messages d'erreur clairs.</td></tr>
+        <tr><td><strong>F6</strong></td><td>Réservation (liaison)</td><td>Association Client–Chambre avec contrôle de capacité, maintenance, chevauchement de dates et calcul du montant.</td></tr>
+        <tr><td><strong>F7</strong></td><td>Tableau de bord</td><td>Nombre de chambres, disponibles, taux d'occupation, réservations en cours, revenu estimé et 5 dernières réservations.</td></tr>
+        <tr><td><strong>F8</strong></td><td>Gestion des erreurs</td><td>Redirection des codes 403, 404, 500 et <code>Throwable</code> vers <code>error.jsp</code> sans aucune trace Java exposée.</td></tr>
+        <tr><td><strong>O1</strong></td><td>Cookie dernier login</td><td>Mémorisation du dernier login dans le cookie <code>lastLogin</code> (HttpOnly, 30 jours) dans <code>LoginServlet</code>.</td></tr>
+        <tr><td><strong>O3 / O4</strong></td><td>Pagination &amp; Tri</td><td>Pagination JPQL (8 réservations/page, 15 logs/page) et tri par colonne sécurisé par liste blanche de colonnes.</td></tr>
+        <tr><td><strong>O6 / O7</strong></td><td>Historique &amp; Export CSV</td><td>Journal d'audit automatique (<code>HistoriqueDao</code>) et export CSV UTF-8 avec BOM dans <code>ExportServlet</code>.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ==================== PAGE 3 : DIAGRAMME DE CLASSES ==================== -->
+  <section class="page-break">
+    <h1 class="section-title">2. Conception et Diagramme de Classes</h1>
+    <p>
+      Le modèle métier s'articule autour de cinq entités JPA reliées par des associations un-à-plusieurs (<code>@ManyToOne</code> /
+      <code>@OneToMany</code>). Chaque classe implémente <code>Serializable</code> et respecte la convention JavaBean.
+    </p>
+
+    <div class="diagram-box avoid-break">
+      <svg viewBox="0 0 760 410" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+        <defs>
+          <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+            <path d="M0,0 L8,3 L0,6 Z" fill="#1f4e79"/>
+          </marker>
+        </defs>
+
+        <!-- Client -->
+        <rect x="18" y="20" width="200" height="150" rx="6" fill="#fff" stroke="#1f4e79" stroke-width="1.8"/>
+        <rect x="18" y="20" width="200" height="28" rx="5" fill="#1f4e79"/>
+        <text x="118" y="39" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">Client</text>
+        <text x="28" y="65" font-size="10.5" fill="#1e293b">- id : int</text>
+        <text x="28" y="81" font-size="10.5" fill="#1e293b">- nom : String</text>
+        <text x="28" y="97" font-size="10.5" fill="#1e293b">- prenom : String</text>
+        <text x="28" y="113" font-size="10.5" fill="#1e293b">- email : String</text>
+        <text x="28" y="129" font-size="10.5" fill="#1e293b">- telephone : String</text>
+        <text x="28" y="145" font-size="10.5" fill="#1e293b">- cin : String (unique)</text>
+        <line x1="18" y1="152" x2="218" y2="152" stroke="#cbd5e1"/>
+        <text x="28" y="164" font-size="10" fill="#0369a1">+ getNomComplet() : String</text>
+
+        <!-- Chambre -->
+        <rect x="18" y="210" width="200" height="182" rx="6" fill="#fff" stroke="#1f4e79" stroke-width="1.8"/>
+        <rect x="18" y="210" width="200" height="28" rx="5" fill="#1f4e79"/>
+        <text x="118" y="229" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">Chambre</text>
+        <text x="28" y="255" font-size="10.5" fill="#1e293b">- id : int</text>
+        <text x="28" y="271" font-size="10.5" fill="#1e293b">- numero : String (unique)</text>
+        <text x="28" y="287" font-size="10.5" fill="#1e293b">- type : String (SIMPLE|DOUBLE|SUITE)</text>
+        <text x="28" y="303" font-size="10.5" fill="#1e293b">- capacite : int</text>
+        <text x="28" y="319" font-size="10.5" fill="#1e293b">- prixParNuit : BigDecimal</text>
+        <text x="28" y="335" font-size="10.5" fill="#1e293b">- etage : int</text>
+        <text x="28" y="351" font-size="10.5" fill="#1e293b">- statut : String (DISPONIBLE|MAINT.)</text>
+        <text x="28" y="367" font-size="10.5" fill="#1e293b">- photo : String</text>
+        <line x1="18" y1="373" x2="218" y2="373" stroke="#cbd5e1"/>
+        <text x="28" y="386" font-size="10" fill="#0369a1">+ isDisponible() / isMaintenance()</text>
+
+        <!-- Reservation -->
+        <rect x="290" y="95" width="215" height="215" rx="6" fill="#fff" stroke="#1f4e79" stroke-width="1.8"/>
+        <rect x="290" y="95" width="215" height="28" rx="5" fill="#1f4e79"/>
+        <text x="397" y="114" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">Reservation</text>
+        <text x="300" y="140" font-size="10.5" fill="#1e293b">- id : int</text>
+        <text x="300" y="156" font-size="10.5" fill="#1e293b">- client : Client</text>
+        <text x="300" y="172" font-size="10.5" fill="#1e293b">- chambre : Chambre</text>
+        <text x="300" y="188" font-size="10.5" fill="#1e293b">- dateArrivee : LocalDate</text>
+        <text x="300" y="204" font-size="10.5" fill="#1e293b">- dateDepart : LocalDate</text>
+        <text x="300" y="220" font-size="10.5" fill="#1e293b">- nbPersonnes : int</text>
+        <text x="300" y="236" font-size="10.5" fill="#1e293b">- statut : String (CONF.|EN_C.|TERM.|ANN.)</text>
+        <text x="300" y="252" font-size="10.5" fill="#1e293b">- montantTotal : BigDecimal</text>
+        <text x="300" y="268" font-size="10.5" fill="#1e293b">- dateCreation : LocalDateTime</text>
+        <line x1="290" y1="275" x2="505" y2="275" stroke="#cbd5e1"/>
+        <text x="300" y="289" font-size="10" fill="#0369a1">+ getNombreNuits() : long</text>
+        <text x="300" y="303" font-size="10" fill="#0369a1">+ isAnnulable() : boolean</text>
+
+        <!-- Utilisateur -->
+        <rect x="550" y="20" width="192" height="145" rx="6" fill="#fff" stroke="#1f4e79" stroke-width="1.8"/>
+        <rect x="550" y="20" width="192" height="28" rx="5" fill="#1f4e79"/>
+        <text x="646" y="39" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">Utilisateur</text>
+        <text x="560" y="65" font-size="10.5" fill="#1e293b">- id : int</text>
+        <text x="560" y="81" font-size="10.5" fill="#1e293b">- nom : String</text>
+        <text x="560" y="97" font-size="10.5" fill="#1e293b">- login : String (unique)</text>
+        <text x="560" y="113" font-size="10.5" fill="#1e293b">- motDePasse : String (PBKDF2)</text>
+        <text x="560" y="129" font-size="10.5" fill="#1e293b">- role : String (ADMIN|RECEP.)</text>
+        <line x1="550" y1="138" x2="742" y2="138" stroke="#cbd5e1"/>
+        <text x="560" y="153" font-size="10" fill="#0369a1">+ isAdmin() : boolean</text>
+
+        <!-- Historique -->
+        <rect x="550" y="220" width="192" height="130" rx="6" fill="#fff" stroke="#1f4e79" stroke-width="1.8"/>
+        <rect x="550" y="220" width="192" height="28" rx="5" fill="#1f4e79"/>
+        <text x="646" y="239" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">Historique</text>
+        <text x="560" y="265" font-size="10.5" fill="#1e293b">- id : int</text>
+        <text x="560" y="281" font-size="10.5" fill="#1e293b">- utilisateur : Utilisateur</text>
+        <text x="560" y="297" font-size="10.5" fill="#1e293b">- action : String</text>
+        <text x="560" y="313" font-size="10.5" fill="#1e293b">- entite : String</text>
+        <text x="560" y="329" font-size="10.5" fill="#1e293b">- dateAction : LocalDateTime</text>
+        <line x1="550" y1="335" x2="742" y2="335" stroke="#cbd5e1"/>
+        <text x="560" y="346" font-size="10" fill="#0369a1">+ getDateActionFormatted()</text>
+
+        <!-- Relations -->
+        <polyline points="218,95 255,95 255,152 290,152" fill="none" stroke="#1f4e79" stroke-width="1.6" marker-end="url(#arrow)"/>
+        <text x="225" y="88" font-size="10" font-weight="700" fill="#1f4e79">1</text>
+        <text x="268" y="146" font-size="10" font-weight="700" fill="#1f4e79">0..*</text>
+
+        <polyline points="218,295 255,295 255,215 290,215" fill="none" stroke="#1f4e79" stroke-width="1.6" marker-end="url(#arrow)"/>
+        <text x="225" y="289" font-size="10" font-weight="700" fill="#1f4e79">1</text>
+        <text x="268" y="210" font-size="10" font-weight="700" fill="#1f4e79">0..*</text>
+
+        <line x1="646" y1="165" x2="646" y2="220" stroke="#1f4e79" stroke-width="1.6" marker-end="url(#arrow)"/>
+        <text x="653" y="180" font-size="10" font-weight="700" fill="#1f4e79">1</text>
+        <text x="653" y="214" font-size="10" font-weight="700" fill="#1f4e79">0..*</text>
+      </svg>
+      <div class="diagram-caption">Figure 1 : Diagramme de classes des entités métier JPA (package <code>com.hotel.beans</code>)</div>
+    </div>
+
+    <h2>2.1 Règles métier implémentées</h2>
+    <p>
+      Toutes les règles métier de la section 5.2 du cahier des charges sont centralisées dans <code>ReservationRules</code>
+      et complétées dans <code>ClientDao</code> / <code>ChambreDao</code> :
+    </p>
+    <ul>
+      <li><strong>Cohérence temporelle</strong> : <code>dateDepart</code> doit être strictement postérieure à <code>dateArrivee</code>, et <code>dateArrivee</code> ne peut pas être antérieure à la date du jour lors d'une création ou d'un changement de date d'arrivée.</li>
+      <li><strong>Absence de chevauchement</strong> : aucune réservation active ou terminée (<code>statut &lt;&gt; 'ANNULEE'</code>) sur la même chambre ne doit vérifier <code>r.dateArrivee &lt; dateDepart AND r.dateDepart &gt; dateArrivee</code> (en excluant la réservation modifiée).</li>
+      <li><strong>Capacité &amp; maintenance</strong> : <code>nbPersonnes</code> doit être compris entre <code>1</code> et <code>chambre.capacite</code> ; une chambre au statut <code>MAINTENANCE</code> ne peut pas être réservée.</li>
+      <li><strong>Calcul automatique du montant</strong> : <code>montantTotal = ChronoUnit.DAYS.between(dateArrivee, dateDepart) × prixParNuit</code>, recalculé côté serveur (l'affichage JavaScript en formulaire sert uniquement de prévisualisation).</li>
+      <li><strong>Intégrité client</strong> : un client possédant au moins une réservation active (<code>CONFIRMEE</code> ou <code>EN_COURS</code>) ne peut pas être supprimé.</li>
+    </ul>
+  </section>
+
+  <!-- ==================== PAGE 4 : SCHEMA BASE DE DONNEES ==================== -->
+  <section class="page-break">
+    <h1 class="section-title">3. Schéma de la Base de Données MySQL</h1>
+    <p>
+      La base de données relationnelle <code>reservation_hotel</code> est gérée sous <strong>MySQL 8.0 CE</strong> (moteur InnoDB,
+      encodage <code>utf8mb4_unicode_ci</code>). Le script de création et de peuplement initial se trouve dans
+      <code>sql/hotel_db.sql</code>, et l'unité de persistance <code>hotelPU</code> est configurée dans
+      <code>src/main/resources/META-INF/persistence.xml</code>.
+    </p>
+
+    <div class="diagram-box avoid-break">
+      <svg viewBox="0 0 760 365" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Consolas, monospace">
+        <!-- client -->
+        <rect x="16" y="16" width="210" height="132" rx="5" fill="#fff" stroke="#0f172a" stroke-width="1.5"/>
+        <rect x="16" y="16" width="210" height="24" rx="4" fill="#163959"/>
+        <text x="121" y="32" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">client</text>
+        <text x="24" y="55" font-size="10" fill="#b45309">PK  id : INT AUTO_INCREMENT</text>
+        <text x="24" y="71" font-size="10" fill="#1e293b">    nom : VARCHAR(80) NN</text>
+        <text x="24" y="87" font-size="10" fill="#1e293b">    prenom : VARCHAR(80) NN</text>
+        <text x="24" y="103" font-size="10" fill="#1e293b">    email : VARCHAR(120) NN</text>
+        <text x="24" y="119" font-size="10" fill="#1e293b">    telephone : VARCHAR(30) NN</text>
+        <text x="24" y="135" font-size="10" fill="#15803d">UQ  cin : VARCHAR(30) NN</text>
+
+        <!-- chambre -->
+        <rect x="16" y="176" width="210" height="168" rx="5" fill="#fff" stroke="#0f172a" stroke-width="1.5"/>
+        <rect x="16" y="176" width="210" height="24" rx="4" fill="#163959"/>
+        <text x="121" y="192" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">chambre</text>
+        <text x="24" y="215" font-size="10" fill="#b45309">PK  id : INT AUTO_INCREMENT</text>
+        <text x="24" y="231" font-size="10" fill="#15803d">UQ  numero : VARCHAR(20) NN</text>
+        <text x="24" y="247" font-size="10" fill="#1e293b">    type : VARCHAR(20) NN</text>
+        <text x="24" y="263" font-size="10" fill="#1e293b">    capacite : INT NN</text>
+        <text x="24" y="279" font-size="10" fill="#1e293b">    prix_par_nuit : DECIMAL(10,2)</text>
+        <text x="24" y="295" font-size="10" fill="#1e293b">    etage : INT NN</text>
+        <text x="24" y="311" font-size="10" fill="#1e293b">    statut : VARCHAR(20) NN</text>
+        <text x="24" y="327" font-size="10" fill="#1e293b">    photo : VARCHAR(255)</text>
+
+        <!-- reservation -->
+        <rect x="276" y="80" width="222" height="190" rx="5" fill="#fff" stroke="#0f172a" stroke-width="1.5"/>
+        <rect x="276" y="80" width="222" height="24" rx="4" fill="#1f4e79"/>
+        <text x="387" y="96" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">reservation</text>
+        <text x="284" y="119" font-size="10" fill="#b45309">PK  id : INT AUTO_INCREMENT</text>
+        <text x="284" y="135" font-size="10" fill="#2563eb">FK  client_id : INT NN</text>
+        <text x="284" y="151" font-size="10" fill="#2563eb">FK  chambre_id : INT NN</text>
+        <text x="284" y="167" font-size="10" fill="#1e293b">    date_arrivee : DATE NN</text>
+        <text x="284" y="183" font-size="10" fill="#1e293b">    date_depart : DATE NN</text>
+        <text x="284" y="199" font-size="10" fill="#1e293b">    nb_personnes : INT NN</text>
+        <text x="284" y="215" font-size="10" fill="#1e293b">    statut : VARCHAR(20) NN</text>
+        <text x="284" y="231" font-size="10" fill="#1e293b">    montant_total : DECIMAL(10,2)</text>
+        <text x="284" y="247" font-size="10" fill="#1e293b">    date_creation : DATETIME NN</text>
+
+        <!-- utilisateur -->
+        <rect x="542" y="16" width="202" height="122" rx="5" fill="#fff" stroke="#0f172a" stroke-width="1.5"/>
+        <rect x="542" y="16" width="202" height="24" rx="4" fill="#163959"/>
+        <text x="643" y="32" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">utilisateur</text>
+        <text x="550" y="55" font-size="10" fill="#b45309">PK  id : INT AUTO_INCREMENT</text>
+        <text x="550" y="71" font-size="10" fill="#1e293b">    nom : VARCHAR(100) NN</text>
+        <text x="550" y="87" font-size="10" fill="#15803d">UQ  login : VARCHAR(50) NN</text>
+        <text x="550" y="103" font-size="10" fill="#1e293b">    mot_de_passe : VARCHAR(255)</text>
+        <text x="550" y="119" font-size="10" fill="#1e293b">    role : VARCHAR(20) NN</text>
+
+        <!-- historique -->
+        <rect x="542" y="190" width="202" height="122" rx="5" fill="#fff" stroke="#0f172a" stroke-width="1.5"/>
+        <rect x="542" y="190" width="202" height="24" rx="4" fill="#1f4e79"/>
+        <text x="643" y="206" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">historique</text>
+        <text x="550" y="229" font-size="10" fill="#b45309">PK  id : INT AUTO_INCREMENT</text>
+        <text x="550" y="245" font-size="10" fill="#2563eb">FK  utilisateur_id : INT NN</text>
+        <text x="550" y="261" font-size="10" fill="#1e293b">    action : VARCHAR(50) NN</text>
+        <text x="550" y="277" font-size="10" fill="#1e293b">    entite : VARCHAR(255) NN</text>
+        <text x="550" y="293" font-size="10" fill="#1e293b">    date_action : DATETIME NN</text>
+
+        <!-- FK lines -->
+        <polyline points="226,52 252,52 252,132 276,132" fill="none" stroke="#2563eb" stroke-width="1.6"/>
+        <polyline points="226,212 252,212 252,148 276,148" fill="none" stroke="#2563eb" stroke-width="1.6"/>
+        <line x1="643" y1="138" x2="643" y2="190" stroke="#2563eb" stroke-width="1.6"/>
+      </svg>
+      <div class="diagram-caption">Figure 2 : Schéma relationnel de la base MySQL <code>reservation_hotel</code></div>
+    </div>
+
+    <h2>3.1 Gestion des sessions JPA/Hibernate</h2>
+    <p>
+      La classe <code>JpaUtil</code> encapsule un singleton <code>EntityManagerFactory</code> pour l'unité <code>hotelPU</code>
+      et fournit deux méthodes d'exécution sûres : <code>execute(...)</code> pour les lectures et
+      <code>executeInTransaction(...)</code> pour les écritures (avec <code>commit()</code> automatique ou <code>rollback()</code>
+      en cas d'exception, et fermeture systématique de l'<code>EntityManager</code> dans un bloc <code>finally</code>).
+      À l'arrêt du serveur Tomcat, <code>AppLifecycleListener</code> (annoté <code>@WebListener</code>) appelle
+      <code>JpaUtil.close()</code> afin de libérer le pool de connexions.
+    </p>
+  </section>
+
+  <!-- ==================== PAGE 5 : SECURITE, QUALITE ET TESTS ==================== -->
+  <section class="page-break">
+    <h1 class="section-title">4. Sécurité, Qualité du Code et Tests</h1>
+
+    <h2>4.1 Mesures de sécurité implémentées</h2>
+    <ul>
+      <li><strong>Hachage des mots de passe</strong> : <code>PasswordUtil</code> utilise l'algorithme standard du JDK <code>PBKDF2WithHmacSHA256</code> avec un sel aléatoire de 16 octets, 65 536 itérations et une comparaison à temps constant (<code>MessageDigest.isEqual</code>). Les mots de passe ne sont jamais transmis en GET ni affichés dans les vues.</li>
+      <li><strong>Protection des routes et contrôle des rôles</strong> : <code>AuthFilter</code> (<code>@WebFilter("/*")</code>) bloque tout accès anonyme (hors <code>/login</code>, <code>/css/</code>, <code>/images/</code>) et retourne un code HTTP <code>403</code> si un <code>RECEPTIONNISTE</code> tente d'accéder à <code>/utilisateurs</code>, <code>/historique</code> ou aux opérations d'écriture sur <code>/chambres</code>.</li>
+      <li><strong>Protection anti-fixation de session et cookies</strong> : Lors de la connexion, l'ancienne session est invalidée avant création d'une nouvelle session, et le cookie <code>lastLogin</code> est marqué <code>HttpOnly</code>.</li>
+      <li><strong>Prévention XSS &amp; injections</strong> : Toutes les données affichées dans les JSP passent par <code>&lt;c:out value="..."/&gt;</code>. Les requêtes JPQL utilisent systématiquement <code>setParameter(...)</code>, le tri par colonne utilise une table de correspondance (liste blanche), et <code>ExportServlet</code> neutralise les formules CSV (<code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>).</li>
+    </ul>
+
+    <h2>4.2 Tests automatisés et validation en conditions réelles</h2>
+    <p>
+      Le projet intègre une suite de tests automatisés exécutée via Maven Surefire (<code>mvn clean package</code>) avec JUnit 5
+      et une base H2 en mode MySQL (<code>hotelTestPU</code>), complétée par une vérification complète sur Tomcat 10.1 et MySQL 8.0 :
+    </p>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Suite / Vérification</th>
+          <th>Éléments testés</th>
+          <th>Résultat observé</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>ValidationAndRulesTest</code> (4 tests)</td>
+          <td>Hachage/vérification PBKDF2, formats email/téléphone/CIN/date, calcul du montant total, rejet des 5 cas invalides de réservation.</td>
+          <td><strong>4 / 4 réussis</strong></td>
+        </tr>
+        <tr>
+          <td><code>HotelDaoIntegrationTest</code> (1 test complet)</td>
+          <td>CRUD JPA complet sur les 5 entités, tri, recherche par mot-clé, chevauchement (y compris checkout=checkin et annulation), pagination, statistiques et historique.</td>
+          <td><strong>1 / 1 réussi</strong></td>
+        </tr>
+        <tr>
+          <td>Déploiement Tomcat 10.1.62 + MySQL 8.0</td>
+          <td>Connexion <code>admin</code> (HTTP 200 sur toutes les routes + export CSV), restriction <code>recep</code> (HTTP 403 sur <code>/utilisateurs</code>), création réelle d'un client et d'une réservation.</td>
+          <td><strong>Validé en direct</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ==================== PAGES 6-7 : CAPTURES D'ECRAN ==================== -->
+  <section class="page-break">
+    <h1 class="section-title">5. Captures d'Écran de l'Application</h1>
+    <p>Les captures ci-dessous proviennent de l'application déployée sur Apache Tomcat 10.1.62 connectée à MySQL 8.0.</p>
+
+    <div class="shot-grid">
+      <div class="shot-card">
+        <img src="screenshots/01_login.png" alt="Page de connexion">
+        <div class="shot-caption">Figure 3 : Page de connexion avec cookie du dernier login (F1, O1)</div>
+      </div>
+      <div class="shot-card">
+        <img src="screenshots/02_dashboard.png" alt="Tableau de bord">
+        <div class="shot-caption">Figure 4 : Tableau de bord — Indicateurs et dernières réservations (F7)</div>
+      </div>
+      <div class="shot-card">
+        <img src="screenshots/03_chambres.png" alt="Liste des chambres">
+        <div class="shot-caption">Figure 5 : Liste des chambres avec tri et statut (F2, F3, O4)</div>
+      </div>
+      <div class="shot-card">
+        <img src="screenshots/04_clients.png" alt="Liste des clients">
+        <div class="shot-caption">Figure 6 : Gestion des clients et recherche par mot-clé (F3, F4, O4)</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-break">
+    <h1 class="section-title">5. Captures d'Écran de l'Application (suite)</h1>
+    <div class="shot-grid">
+      <div class="shot-card">
+        <img src="screenshots/05_reservations.png" alt="Liste des réservations">
+        <div class="shot-caption">Figure 7 : Liste des réservations — Recherche, tri, pagination, export CSV (O3, O4, O7)</div>
+      </div>
+      <div class="shot-card">
+        <img src="screenshots/06_reservation_form.png" alt="Formulaire réservation">
+        <div class="shot-caption">Figure 8 : Formulaire de réservation avec calcul du montant (F5, F6)</div>
+      </div>
+      <div class="shot-card">
+        <img src="screenshots/07_utilisateurs.png" alt="Gestion des utilisateurs">
+        <div class="shot-caption">Figure 9 : Gestion des comptes et rôles, réservée à l'ADMIN (F2)</div>
+      </div>
+      <div class="shot-card">
+        <img src="screenshots/08_historique.png" alt="Historique des opérations">
+        <div class="shot-caption">Figure 10 : Journal d'audit des opérations avec filtre par action (O6)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 9 : DIFFICULTES & CONCLUSION ==================== -->
+  <section class="page-break">
+    <h1 class="section-title">6. Difficultés Rencontrées et Conclusion</h1>
+
+    <h2>6.1 Difficultés rencontrées et solutions apportées</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width:28%;">Difficulté rencontrée</th>
+          <th style="width:32%;">Cause identifiée</th>
+          <th>Solution mise en œuvre</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Incompatibilité Jakarta EE / Tomcat 9</strong></td>
+          <td>Tomcat 9 utilise l'espace de noms <code>javax.servlet</code> alors que le projet cible Servlet 6.0 / JPA 3.1 (<code>jakarta.*</code>).</td>
+          <td>Déploiement sur <strong>Apache Tomcat 10.1.62</strong> et embarquement de JSTL 3.0.1 + Hibernate 6.5.2 dans <code>hotel.war</code> via Maven.</td>
+        </tr>
+        <tr>
+          <td><strong>Conflit de port 8080 et <code>CATALINA_HOME</code></strong></td>
+          <td>Le serveur Apache <code>httpd</code> (Wamp) occupait déjà le port 8080 et le lancement hors dossier <code>bin</code> échouait sans <code>CATALINA_HOME</code>.</td>
+          <td>Modification du connecteur HTTP dans <code>conf/server.xml</code> vers le port <strong>8081</strong> et définition explicite de <code>$env:CATALINA_HOME</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>Formatage de <code>LocalDate</code> en JSTL</strong></td>
+          <td>La balise <code>&lt;fmt:formatDate&gt;</code> attend un <code>java.util.Date</code> et rejette les types <code>java.time</code> sans scriptlet.</td>
+          <td>Ajout de getters dédiés (<code>getDateArriveeFormatted()</code>, <code>getDateArriveeIso()</code>) sur les entités pour conserver des JSP 100% EL/JSTL.</td>
+        </tr>
+        <tr>
+          <td><strong>Encodage UTF-8 (SQL et export CSV)</strong></td>
+          <td>L'injection du script SQL via un pipe PowerShell altérait les accents ; Excel nécessitait un BOM UTF-8 pour les CSV.</td>
+          <td>Import avec <code>--default-character-set=utf8mb4</code>, correction UTF-8 en base et ajout du BOM <code>\uFEFF</code> dans <code>ExportServlet</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>Modification d'une réservation en cours</strong></td>
+          <td>Interdire toute date d'arrivée passée empêchait de passer une réservation déjà commencée à <code>TERMINEE</code>.</td>
+          <td>Vérification de non-antériorité uniquement lors d'une création ou si la date d'arrivée a été modifiée, tout en maintenant le contrôle de chevauchement (en excluant l'ID courant).</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>6.2 Conclusion et perspectives</h2>
+    <p>
+      Ce projet nous a permis de mettre en pratique l'ensemble de la chaîne de développement Jakarta EE : structuration MVC stricte,
+      sécurisation par filtre et hachage PBKDF2, modélisation objet-relationnelle avec JPA/Hibernate et requêtage JPQL avancé
+      (recherche multi-critères, tri dynamique sécurisé, pagination et indicateurs statistiques).
+    </p>
+    <p>
+      Pistes d'évolution envisageables pour aller plus loin : génération de factures PDF pour chaque réservation, téléversement
+      direct des photos de chambres via <code>@MultipartConfig</code> et mise en place d'un calendrier visuel d'occupation.
+    </p>
+  </section>
+
+</body>
+</html>
